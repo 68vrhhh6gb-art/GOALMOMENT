@@ -3,123 +3,132 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GOALMOMENT - Football en direct</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOALMOMENT | Football en direct</title>
 <style>
+:root {
+  --bg:#080d18;
+  --panel:#111c2d;
+  --card:#19283e;
+  --green:#35e68b;
+  --muted:#9aabc1;
+}
 *{box-sizing:border-box}
-body{
+body {
   margin:0;
-  background:#080d18;
-  color:#fff;
+  background:var(--bg);
+  color:white;
   font-family:Arial,sans-serif;
 }
-header{
-  padding:22px;
+header {
   background:#101a2b;
+  border-bottom:1px solid #29364b;
+  padding:18px 5%;
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   flex-wrap:wrap;
-  gap:15px;
-  border-bottom:1px solid #24334a;
+  gap:12px;
 }
-.logo{font-size:26px;font-weight:900;color:#42e68b}
-button{
-  background:#35d982;
+.logo {font-size:25px;font-weight:900;color:var(--green)}
+button {
+  background:var(--green);
   color:#07130c;
   border:0;
-  padding:12px 17px;
+  padding:12px 16px;
   border-radius:9px;
   font-weight:bold;
   cursor:pointer;
+  margin:4px;
 }
-button.secondary{background:#26364c;color:white}
-input,select{
-  width:100%;
-  padding:13px;
-  margin:7px 0 14px;
-  border:1px solid #34445c;
-  border-radius:8px;
-  background:#111c2d;
-  color:white;
-}
-main{max-width:1000px;margin:auto;padding:20px}
-h2{color:#42e68b}
-.panel{
-  background:#111c2d;
+button.secondary {background:#293950;color:white}
+main {max-width:1050px;margin:auto;padding:20px}
+.panel {
+  background:var(--panel);
+  border:1px solid #283951;
+  border-radius:16px;
   padding:20px;
-  border:1px solid #26364c;
-  border-radius:15px;
   margin:18px 0;
 }
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.match{
-  background:#1a2940;
+h2 {color:var(--green)}
+input,select {
+  display:block;
+  width:100%;
+  padding:13px;
+  margin:8px 0 15px;
+  border:1px solid #394b65;
+  border-radius:9px;
+  background:#0b1525;
+  color:white;
+}
+label {color:var(--muted)}
+.tabs {display:flex;flex-wrap:wrap;gap:5px}
+.match {
+  background:var(--card);
+  border-radius:12px;
   padding:15px;
   margin:10px 0;
-  border-radius:10px;
 }
-.teams{
+.teams {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:10px;
+  gap:8px;
   font-weight:bold;
 }
-.score{color:#42e68b;font-size:21px}
-.muted{color:#9eafc6;font-size:13px}
-.hidden{display:none!important}
-.status{color:#42e68b;font-weight:bold}
-footer{text-align:center;color:#8798af;padding:30px}
+.score {color:var(--green);font-size:21px}
+.muted {color:var(--muted);font-size:13px}
+.hidden {display:none!important}
+.status {color:var(--green)}
+#adminButton {background:#f0c44c}
+footer {text-align:center;color:var(--muted);padding:30px}
 </style>
 </head>
-
 <body>
 
 <header>
   <div class="logo">⚽ GOALMOMENT</div>
   <div>
-    <button id="accountButton">Mon compte</button>
-    <button id="logoutButton" class="secondary hidden">Déconnexion</button>
+    <button id="accountButton">MON COMPTE</button>
+    <button id="adminButton" class="hidden">ADMIN</button>
+    <button id="logoutButton" class="secondary hidden">DÉCONNEXION</button>
   </div>
 </header>
 
 <main>
 
 <section class="panel">
-  <h2>⚽ Le football en direct</h2>
+  <h2>⚽ Football en direct</h2>
   <p class="muted">Les matchs du monde entier, au même endroit.</p>
+
   <div class="tabs">
-    <button onclick="showMatches('all')">Tous</button>
-    <button onclick="showMatches('live')">🔴 En direct</button>
-    <button onclick="showMatches('upcoming')">À venir</button>
-    <button onclick="showMatches('finished')">Résultats</button>
+    <button data-filter="all">Tous</button>
+    <button data-filter="live">🔴 Direct</button>
+    <button data-filter="upcoming">À venir</button>
+    <button data-filter="finished">Résultats</button>
   </div>
-  <p id="matchStatus" class="muted">Chargement des matchs...</p>
+
+  <p id="matchStatus" class="muted">Préparation...</p>
   <div id="matches"></div>
-  <button class="secondary" onclick="loadMatches()">Actualiser</button>
+  <button class="secondary" id="refreshButton">Actualiser</button>
 </section>
 
 <section id="accountPanel" class="panel hidden">
-  <h2>👤 Mon compte GOALMOMENT</h2>
+  <h2>👤 Mon compte</h2>
 
   <div id="loggedOut">
-    <p>Crée ton compte ou connecte-toi.</p>
-
     <label>Adresse e-mail</label>
-    <input id="email" type="email" placeholder="Ton adresse e-mail">
+    <input id="email" type="email" placeholder="Ton e-mail">
 
     <label>Mot de passe</label>
-    <input id="password" type="password" placeholder="Ton mot de passe">
+    <input id="password" type="password" placeholder="Mot de passe">
 
-    <button onclick="signUp()">Créer un compte</button>
-    <button class="secondary" onclick="signIn()">Se connecter</button>
-    <p id="authMessage" class="muted"></p>
+    <button id="signupButton">Créer un compte</button>
+    <button class="secondary" id="signinButton">Se connecter</button>
   </div>
 
   <div id="loggedIn" class="hidden">
-    <p class="status">✓ Tu es connecté !</p>
+    <p class="status">✓ Connecté</p>
     <p id="userEmail"></p>
 
     <h3>🌍 Ton pays</h3>
@@ -131,474 +140,337 @@ footer{text-align:center;color:#8798af;padding:30px}
       <option value="Italy">Italie</option>
       <option value="Portugal">Portugal</option>
       <option value="USA">États-Unis</option>
-      <option value="Brazil">Brésil</option>
       <option value="Morocco">Maroc</option>
+      <option value="Brazil">Brésil</option>
       <option value="Other">Autre</option>
     </select>
 
-    <h3>⭐ Tes équipes favorites</h3>
-    <input id="favorites" placeholder="Exemple : PSG, Real Madrid, Arsenal">
-    <button onclick="savePreferences()">Enregistrer mes préférences</button>
+    <button id="saveButton">Enregistrer</button>
     <p id="saveMessage" class="muted"></p>
   </div>
+
+  <p id="authMessage" class="muted"></p>
+</section>
+
+<section id="adminPanel" class="panel hidden">
+  <h2>🐐 GOALMOMENT ADMIN</h2>
+  <p class="status">Espace administrateur vérifié</p>
+
+  <div class="match">
+    <h3>Visites enregistrées</h3>
+    <div class="score" id="visitCount">Chargement...</div>
+  </div>
+
+  <div class="match">
+    <h3>Dernière visite</h3>
+    <p id="lastVisit">Chargement...</p>
+  </div>
+
+  <button class="secondary" id="closeAdmin">Fermer</button>
 </section>
 
 <section class="panel">
   <h2>🌍 Le monde du football</h2>
   <p>Retrouve les rencontres et les résultats des compétitions du monde entier.</p>
-  <p class="muted">Les matchs seront affichés ici dès que la connexion sécurisée à l'API sera configurée.</p>
+  <p class="muted">Les données des matchs sont fournies par le service football configuré.</p>
 </section>
 
 </main>
 
-<footer>
-  GOALMOMENT © 2026 · Tous les matchs, une seule passion.
-</footer>
+<footer>GOALMOMENT © 2026 · Tous les matchs, une seule passion.</footer>
 
 <script type="module">
-
-// =====================================
-// 1. CONFIGURATION SUPABASE
-// =====================================
-
-// COLLE TON PROJECT URL ENTRE LES GUILLEMETS
-const SUPABASE_URL = "https://wctcqckhxsoqayejigvb.supabase.co/rest/v1/" ;
-
-// COLLE TA PUBLISHABLE KEY ENTRE LES GUILLEMETS
-const SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndjdGNxY2toeHNvcWF5ZWppZ3ZiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MTE4MTIsImV4cCI6MjExMTI4NzgxMn0.hFJl8f79RArBLINSY7aBICa-0KEyIcarhaVigr6k168" ;
-
-// =====================================
-// 2. CONFIGURATION FOOTBALL
-// =====================================
-
-// Adresse de ton futur service sécurisé API-Football.
-// Ne mets PAS ta clé secrète API-Football ici.
-const FOOTBALL_API_PROXY = "";
-
 import { createClient } from
 "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-const supabase = createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
+// CONFIGURATION
+// Utilise l'URL racine du projet, sans /rest/v1/
+const SUPABASE_URL = "COLLE_ICI_TON_URL_SUPABASE";
+const SUPABASE_KEY = "COLLE_ICI_TA_CLE_PUBLIQUE";
 
+// Adresse du service sécurisé des matchs
+const FOOTBALL_API_PROXY = "";
+
+const $ = id => document.getElementById(id);
+
+let supabase;
 let currentUser = null;
+let isAdmin = false;
 let allMatches = [];
 let currentFilter = "all";
 
-// =====================================
-// 3. COMPTES UTILISATEURS
-// =====================================
+function message(id,text) {
+  $(id).textContent = text;
+}
 
-const accountPanel = document.getElementById("accountPanel");
-
-document.getElementById("accountButton").onclick = () => {
-  accountPanel.classList.toggle("hidden");
-};
-
-async function signUp(){
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if(!email || password.length < 8){
-    authMessage.textContent =
-      "Entre un e-mail et un mot de passe d'au moins 8 caractères.";
-    return;
+// Vérification de la configuration
+if (
+  SUPABASE_URL.startsWith("https://") &&
+  SUPABASE_KEY.startsWith("eyJ") ||
+  SUPABASE_KEY.startsWith("sb_publishable_")
+) {
+  try {
+    supabase = createClient(SUPABASE_URL,SUPABASE_KEY);
+    start();
+  } catch(error) {
+    message("authMessage","Erreur de configuration Supabase.");
   }
-
-  const {error} = await supabase.auth.signUp({
-    email,
-    password
-  });
-
-  authMessage.textContent = error
-    ? error.message
-    : "Compte créé ! Vérifie tes e-mails si une confirmation est demandée.";
+} else {
+  message("authMessage","Ajoute l'URL et la clé publique Supabase.");
 }
 
-async function signIn(){
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  const {error} = await supabase.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  authMessage.textContent = error
-    ? error.message
-    : "Connexion réussie !";
-}
-
-async function signOut(){
-  await supabase.auth.signOut();
-}
-
-document.getElementById("logoutButton").onclick = signOut;
-
-function updateAccountUI(){
-  const loggedOut = document.getElementById("loggedOut");
-  const loggedIn = document.getElementById("loggedIn");
-
-  loggedOut.classList.toggle("hidden",!!currentUser);
-  loggedIn.classList.toggle("hidden",!currentUser);
-
-  document.getElementById("logoutButton")
-    .classList.toggle("hidden",!currentUser);
-
-  document.getElementById("accountButton")
-    .textContent = currentUser ? "Mon profil" : "Mon compte";
-
-  if(currentUser){
-    document.getElementById("userEmail").textContent =
-      currentUser.email;
-
-    const data = currentUser.user_metadata || {};
-
-    document.getElementById("country").value =
-      data.country || "France";
-
-    document.getElementById("favorites").value =
-      (data.favorites || []).join(", ");
-  }
-}
-
-async function savePreferences(){
-  if(!currentUser) return;
-
-  const country = document.getElementById("country").value;
-
-  const favorites = document.getElementById("favorites")
-    .value.split(",")
-    .map(x=>x.trim())
-    .filter(Boolean);
-
-  const {error} = await supabase.auth.updateUser({
-    data:{country,favorites}
-  });
-
-  document.getElementById("saveMessage").textContent =
-    error ? error.message : "Préférences enregistrées !";
-
-  const {data} = await supabase.auth.getUser();
-  currentUser = data.user;
-  updateAccountUI();
-}
-
-supabase.auth.onAuthStateChange((_event,session)=>{
-  currentUser = session?.user || null;
-  updateAccountUI();
+// OUVRIR LE COMPTE
+$("accountButton").addEventListener("click",()=>{
+  $("accountPanel").classList.toggle("hidden");
 });
 
-const {data:initialSession} =
-  await supabase.auth.getSession();
+// INSCRIPTION
+$("signupButton").addEventListener("click",async()=>{
+  if(!supabase) return;
 
-currentUser = initialSession.session?.user || null;
-updateAccountUI();
+  const email=$("email").value.trim();
+  const password=$("password").value;
 
-// =====================================
-// 4. MATCHS DE FOOTBALL
-// =====================================
-
-async function loadMatches(){
-
-  const status = document.getElementById("matchStatus");
-  const container = document.getElementById("matches");
-
-  if(!FOOTBALL_API_PROXY){
-    status.textContent =
-      "La connexion sécurisée aux matchs doit encore être configurée.";
+  if(!email || password.length<8) {
+    message("authMessage","Entre un e-mail et un mot de passe de 8 caractères minimum.");
     return;
   }
 
-  status.textContent = "Chargement des matchs...";
+  const {error}=await supabase.auth.signUp({email,password});
+
+  message("authMessage",error ? error.message :
+    "Compte créé ! Vérifie tes e-mails si une confirmation est demandée.");
+});
+
+// CONNEXION
+$("signinButton").addEventListener("click",async()=>{
+  if(!supabase) return;
+
+  const email=$("email").value.trim();
+  const password=$("password").value;
+
+  const {error}=await supabase.auth.signInWithPassword({
+    email,password
+  });
+
+  message("authMessage",error ? error.message : "Connexion réussie !");
+});
+
+// DÉCONNEXION
+$("logoutButton").addEventListener("click",async()=>{
+  if(supabase) await supabase.auth.signOut();
+});
+
+// AFFICHAGE DU COMPTE
+async function updateAccount() {
+  $("loggedOut").classList.toggle("hidden",!!currentUser);
+  $("loggedIn").classList.toggle("hidden",!currentUser);
+  $("logoutButton").classList.toggle("hidden",!currentUser);
+  $("adminButton").classList.toggle("hidden",!isAdmin);
+  $("accountButton").textContent=currentUser ? "MON PROFIL" : "MON COMPTE";
+
+  if(currentUser) {
+    $("userEmail").textContent=currentUser.email;
+    $("country").value=currentUser.user_metadata?.country || "France";
+  }
+
+  if(!isAdmin) $("adminPanel").classList.add("hidden");
+}
+
+// PROFIL ET ADMIN
+async function checkAdmin() {
+  isAdmin=false;
+  if(!currentUser) return;
+
+  const {data,error}=await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id",currentUser.id)
+    .maybeSingle();
+
+  if(!error && data?.role==="admin") isAdmin=true;
+}
+
+// CHANGEMENT DE SESSION
+async function refreshSession(session) {
+  currentUser=session?.user || null;
+  await checkAdmin();
+  await updateAccount();
+}
+
+// ENREGISTRER LE PAYS
+$("saveButton").addEventListener("click",async()=>{
+  if(!currentUser) return;
+
+  const {error}=await supabase.auth.updateUser({
+    data:{country:$("country").value}
+  });
+
+  message("saveMessage",error ? error.message : "Pays enregistré !");
+  if(!error) loadMatches();
+});
+
+// BOUTON ADMIN
+$("adminButton").addEventListener("click",async()=>{
+  if(!isAdmin) return;
+
+  $("adminPanel").classList.remove("hidden");
+  await loadStats();
+});
+
+$("closeAdmin").addEventListener("click",()=>{
+  $("adminPanel").classList.add("hidden");
+});
+
+// STATISTIQUES
+async function loadStats() {
+  if(!isAdmin) return;
+
+  const {count,error}=await supabase
+    .from("site_visits")
+    .select("*",{count:"exact",head:true});
+
+  $("visitCount").textContent=error ? "Indisponible" : count;
+
+  const {data}=await supabase
+    .from("site_visits")
+    .select("created_at")
+    .order("created_at",{ascending:false})
+    .limit(1);
+
+  $("lastVisit").textContent=data?.[0]
+    ? new Date(data[0].created_at).toLocaleString("fr-FR")
+    : "Aucune visite";
+}
+
+// ENREGISTRER UNE VISITE
+async function recordVisit() {
+  if(!supabase) return;
+  await supabase.from("site_visits").insert({});
+}
+
+// MATCHS
+async function loadMatches() {
+  const status=$("matchStatus");
+  const container=$("matches");
+
+  if(!FOOTBALL_API_PROXY) {
+    status.textContent="Le service sécurisé des matchs doit encore être configuré.";
+    return;
+  }
+
+  status.textContent="Chargement des matchs...";
   container.replaceChildren();
 
-  try{
-    const today = new Date();
-    const from = today.toISOString().slice(0,10);
-
-    const future = new Date();
+  try {
+    const from=new Date().toISOString().slice(0,10);
+    const future=new Date();
     future.setDate(future.getDate()+7);
-    const to = future.toISOString().slice(0,10);
+    const to=future.toISOString().slice(0,10);
 
-    const response = await fetch(
-      FOOTBALL_API_PROXY +
-      "?from=" + from +
-      "&to=" + to +
-      "&timezone=Europe/Paris"
+    const response=await fetch(
+      FOOTBALL_API_PROXY+"?from="+from+"&to="+to
     );
 
-    if(!response.ok){
-      throw new Error("Erreur de connexion aux matchs.");
-    }
+    if(!response.ok) throw new Error("Erreur API");
 
-    const data = await response.json();
+    const data=await response.json();
+    allMatches=data.response || [];
 
-    allMatches = data.response || [];
-
-    status.textContent = allMatches.length
-      ? allMatches.length + " matchs trouvés"
-      : "Aucun match trouvé pour cette période.";
-
+    status.textContent=allMatches.length+" matchs trouvés";
     renderMatches();
 
-  }catch(error){
-    status.textContent =
-      "Impossible de charger les matchs. Vérifie la connexion API.";
-    console.error(error);
+  } catch(error) {
+    status.textContent="Impossible de charger les matchs. Vérifie le service API.";
   }
 }
 
-function showMatches(filter){
-  currentFilter = filter;
-  renderMatches();
-}
-
-function renderMatches(){
-  const container = document.getElementById("matches");
+function renderMatches() {
+  const container=$("matches");
   container.replaceChildren();
 
-  let list = [...allMatches];
+  let list=[...allMatches];
 
-  if(currentFilter === "live"){
-    list = list.filter(m=>
-      ["1H","2H","HT","ET","P","LIVE"].includes(m.fixture?.status?.short)
-    );
-  }
+  if(currentFilter==="live")
+    list=list.filter(m=>["1H","2H","HT","ET","P","LIVE"].includes(m.fixture?.status?.short));
 
-  if(currentFilter === "finished"){
-    list = list.filter(m=>
-      ["FT","AET","PEN"].includes(m.fixture?.status?.short)
-    );
-  }
+  if(currentFilter==="finished")
+    list=list.filter(m=>["FT","AET","PEN"].includes(m.fixture?.status?.short));
 
-  if(currentFilter === "upcoming"){
-    list = list.filter(m=>
-      ["NS"].includes(m.fixture?.status?.short)
-    );
-  }
+  if(currentFilter==="upcoming")
+    list=list.filter(m=>m.fixture?.status?.short==="NS");
 
-  // Priorité au pays enregistré dans le compte.
-  if(currentUser?.user_metadata?.country){
-    const country = currentUser.user_metadata.country;
+  const country=currentUser?.user_metadata?.country;
+
+  if(country) {
     list.sort((a,b)=>{
-      const aMatch = a.league?.country === country ? 0 : 1;
-      const bMatch = b.league?.country === country ? 0 : 1;
-      return aMatch-bMatch;
+      return Number(b.league?.country===country)-
+             Number(a.league?.country===country);
     });
   }
 
-  if(!list.length){
-    container.textContent = "Aucun match dans cette catégorie.";
+  if(!list.length) {
+    container.textContent="Aucun match dans cette catégorie.";
     return;
   }
 
   list.forEach(m=>{
-    const card = document.createElement("div");
-    card.className = "match";
+    const card=document.createElement("div");
+    card.className="match";
 
-    const league = document.createElement("p");
-    league.className = "muted";
-    league.textContent =
-      (m.league?.country || "") + " · " +
-      (m.league?.name || "Compétition");
+    const league=document.createElement("p");
+    league.className="muted";
+    league.textContent=(m.league?.country || "")+" · "+(m.league?.name || "Compétition");
 
-    const teams = document.createElement("div");
-    teams.className = "teams";
+    const teams=document.createElement("div");
+    teams.className="teams";
 
-    const home = document.createElement("span");
-    home.textContent = m.teams?.home?.name || "Équipe 1";
+    const home=document.createElement("span");
+    home.textContent=m.teams?.home?.name || "Équipe 1";
 
-    const score = document.createElement("span");
-    score.className = "score";
-    score.textContent =
-      m.goals?.home == null || m.goals?.away == null
-      ? "VS"
-      : m.goals.home + " - " + m.goals.away;
+    const score=document.createElement("span");
+    score.className="score";
+    score.textContent=m.goals?.home==null ? "VS" :
+      m.goals.home+" - "+m.goals.away;
 
-    const away = document.createElement("span");
-    away.textContent = m.teams?.away?.name || "Équipe 2";
+    const away=document.createElement("span");
+    away.textContent=m.teams?.away?.name || "Équipe 2";
 
     teams.append(home,score,away);
 
-    const time = document.createElement("p");
-    time.className = "muted";
-
-    const date = m.fixture?.date
-      ? new Date(m.fixture.date)
-      : null;
-
-    time.textContent =
-      (date ? date.toLocaleString("fr-FR") : "") +
-      " · " + (m.fixture?.status?.long || "");
+    const time=document.createElement("p");
+    time.className="muted";
+    time.textContent=m.fixture?.date
+      ? new Date(m.fixture.date).toLocaleString("fr-FR")
+      : "";
 
     card.append(league,teams,time);
     container.append(card);
   });
 }
 
-// =====================================
-// 5. DEMARRAGE
-// =====================================
+// FILTRES
+document.querySelectorAll("[data-filter]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    currentFilter=button.dataset.filter;
+    renderMatches();
+  });
+});
 
-window.showMatches = showMatches;
-window.loadMatches = loadMatches;
-window.savePreferences = savePreferences;
+$("refreshButton").addEventListener("click",loadMatches);
 
-loadMatches();
+// DÉMARRAGE
+async function start() {
+  const {data}=await supabase.auth.getSession();
+  await refreshSession(data.session);
 
-<button onclick="openAdmin()">ADMIN</button>
+  supabase.auth.onAuthStateChange((_event,session)=>{
+    setTimeout(()=>refreshSession(session),0);
+  });
 
-</script>
-
-<!-- GOALMOMENT ADMIN -->
-<style>
-#adminPanel {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:99999;
-  background:#080d18;
-  color:white;
-  padding:25px;
-  overflow:auto;
-  font-family:Arial,sans-serif;
-}
-#adminPanel input {
-  padding:13px;
-  margin:7px 0;
-  width:100%;
-  max-width:320px;
-  border-radius:8px;
-  border:1px solid #444;
-  background:#151e30;
-  color:white;
-}
-#adminPanel button {
-  padding:12px 18px;
-  border:0;
-  border-radius:8px;
-  background:#16c784;
-  color:#07130e;
-  font-weight:bold;
-  cursor:pointer;
-  margin:7px 0;
-}
-.admin-card {
-  background:#151e30;
-  border:1px solid #29364d;
-  border-radius:12px;
-  padding:18px;
-  margin:12px 0;
-}
-.admin-number {
-  font-size:30px;
-  font-weight:bold;
-  color:#16c784;
-}
-</style>
-
-<div id="adminPanel">
-  <h1>⚽ GOALMOMENT ADMIN</h1>
-
-  <div id="adminLogin">
-    <h2>Connexion administrateur</h2>
-    <input id="adminUser" placeholder="Identifiant">
-    <input id="adminPass" type="password"
-           placeholder="Mot de passe">
-    <br>
-    <button onclick="loginAdmin()">Se connecter</button>
-    <p id="adminError"></p>
-  </div>
-
-  <div id="adminDashboard" style="display:none">
-    <h2>Bienvenue, GOAT 🐐</h2>
-
-    <div class="admin-card">
-      <h3>Visites enregistrées sur cet appareil</h3>
-      <div class="admin-number" id="adminVisits">0</div>
-    </div>
-
-    <div class="admin-card">
-      <h3>Pages consultées</h3>
-      <div class="admin-number" id="adminPages">0</div>
-    </div>
-
-    <div class="admin-card">
-      <h3>Statistiques</h3>
-      <p>Dernière visite :</p>
-      <p id="adminLastVisit">Aucune</p>
-    </div>
-
-    <button onclick="resetAdminStats()">
-      Réinitialiser les statistiques
-    </button>
-    <br>
-    <button onclick="logoutAdmin()">Déconnexion</button>
-  </div>
-
-  <button onclick="closeAdmin()">Fermer</button>
-</div>
-
-<script>
-(function() {
-  const visits = Number(localStorage.getItem("gm_visits") || 0);
-  localStorage.setItem("gm_visits", visits + 1);
-  localStorage.setItem("gm_last_visit",
-    new Date().toLocaleString());
-
-  const pages = Number(localStorage.getItem("gm_pages") || 0);
-  localStorage.setItem("gm_pages", pages + 1);
-})();
-
-function openAdmin() {
-  document.getElementById("adminPanel").style.display = "block";
-}
-
-function closeAdmin() {
-  document.getElementById("adminPanel").style.display = "none";
-}
-
-function loginAdmin() {
-  const user = document.getElementById("adminUser").value;
-  const pass = document.getElementById("adminPass").value;
-
-  if (user === "goalgoat" && pass === "GoalMoment_Admin27!") {
-    document.getElementById("adminLogin").style.display = "none";
-    document.getElementById("adminDashboard").style.display = "block";
-
-    document.getElementById("adminVisits").textContent =
-      localStorage.getItem("gm_visits") || 0;
-
-    document.getElementById("adminPages").textContent =
-      localStorage.getItem("gm_pages") || 0;
-
-    document.getElementById("adminLastVisit").textContent =
-      localStorage.getItem("gm_last_visit") || "Aucune";
-  } else {
-    document.getElementById("adminError").textContent =
-      "Identifiant ou mot de passe incorrect.";
-  }
-}
-
-function logoutAdmin() {
-  document.getElementById("adminDashboard").style.display = "none";
-  document.getElementById("adminLogin").style.display = "block";
-  document.getElementById("adminPass").value = "";
-}
-
-function resetAdminStats() {
-  if (confirm("Réinitialiser les statistiques locales ?")) {
-    localStorage.removeItem("gm_visits");
-    localStorage.removeItem("gm_pages");
-    localStorage.removeItem("gm_last_visit");
-    location.reload();
-  }
+  await recordVisit();
+  await loadMatches();
 }
 </script>
-<!-- FIN GOALMOMENT ADMIN -->
-
 </body>
 </html>
